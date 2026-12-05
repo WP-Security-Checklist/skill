@@ -1,6 +1,6 @@
 # WordPress Security Checklist skill
 
-An [Agent Skill](https://agentskills.io) that brings the [WordPress Security Checklist](https://wpsecuritychecklist.org) to AI coding agents such as Claude Code, Codex, and Cursor.
+An [Agent Skill](https://agentskills.io) that brings the [WordPress Security Checklist](https://wpsecuritychecklist.org) to AI coding agents such as Claude Code, Codex, Cursor, and Antigravity.
 
 It has two modes:
 
@@ -11,7 +11,7 @@ It has two modes:
 
 Pick one of these options. None of them clone this repository.
 
-**Any agent (Claude Code, Codex, Cursor, and others)** with the [`skills` CLI](https://github.com/vercel-labs/skills) (requires Node.js):
+**Any agent (Claude Code, Codex, Cursor, Antigravity, and others)** with the [`skills` CLI](https://github.com/vercel-labs/skills) (requires Node.js):
 
 ```bash
 # Current project
@@ -32,7 +32,9 @@ On Claude Code versions before 2.1.275, run `/plugin marketplace add WP-Security
 **Without Node.js or git**, download only the skill folder:
 
 ```bash
-# Claude Code: ~/.claude/skills   Codex: ~/.agents/skills
+# Claude Code: ~/.claude/skills
+# Codex:       ~/.agents/skills
+# Antigravity: ~/.gemini/config/skills (or .agents/skills for a single project)
 SKILLS_DIR=~/.claude/skills
 mkdir -p "$SKILLS_DIR"
 curl -sL --url 'https://codeload.github.com/WP-Security-Checklist/skill/tar.gz/main' \
@@ -60,6 +62,7 @@ To call the skill directly, use its command. The form depends on your agent and 
 | `npx skills add` or `curl` | Claude Code | `/wordpress-security-checklist` |
 | Claude Code plugin | Claude Code | `/wpsc:wordpress-security-checklist` |
 | `npx skills add` or `curl` | Codex | `$wordpress-security-checklist` (`/skills` lists installed skills) |
+| `npx skills add` or `curl` | Antigravity | `/wordpress-security-checklist` (`/skills reload` in CLI to refresh) |
 
 Anything after the command is your request, and it decides the mode:
 
